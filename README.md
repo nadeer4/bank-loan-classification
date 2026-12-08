@@ -4,7 +4,7 @@ A bank's last loan campaign converted only **9.6%** of the customers it contacte
 
 **Tools:** Python · pandas · scikit-learn · matplotlib · seaborn
 
-![Cumulative gains](cumulative_gains.png)
+![Cumulative gains](images/cumulative_gains.png)
 
 ## Results at a glance
 
@@ -22,7 +22,7 @@ All figures are from a held-out test set of 1,500 customers that was used only o
 **1. Income on its own isn't enough. It has to come with a graduate degree or a larger family.**
 Customers earning over about $118K with a graduate or advanced degree accepted 100% of the time in the training data. High-income undergraduates with a family of 1–2 accepted 0% of the time.
 
-![Tuned decision tree](decision_tree.png)
+![Tuned decision tree](images/decision_tree.png)
 
 **2. The tree wins because the predictors interact, not because it's more complex.**
 An unrestricted tree (61 leaves) memorized the training data: 1.000 ROC-AUC in training but only 0.939 in cross-validation. Tuning cut it to **12 leaves** and lifted cross-validated ROC-AUC to **0.992**. A standard logistic regression gives each predictor one fixed effect for everyone, so it can't express "education matters mainly at high incomes." Adding three income interaction terms closes **70% of the gap** between the two models, which confirms the explanation.
@@ -31,11 +31,11 @@ An unrestricted tree (61 leaves) memorized the training data: 1.000 ROC-AUC in t
 - *Leakage check:* `CD Account` might have been opened *because of* the loan offer. Removing it leaves the tree's performance unchanged (CV ROC-AUC 0.992 → 0.992).
 - *Benchmark:* a 500-tree Random Forest and Gradient Boosting reach 0.996, so the readable 12-leaf tree gives up almost nothing.
 
-![Model benchmark](model_benchmark.png)
+![Model benchmark](images/model_benchmark.png)
 
 **4. Recommendation: target in three tiers.**
 
-![Targeting tiers](targeting_tiers.png)
+![Targeting tiers](images/targeting_tiers.png)
 
 | Tier | Share of customers | Acceptance rate | Action |
 |---|---|---|---|
@@ -64,6 +64,24 @@ The model decides who receives an *offer*, never who is approved for credit. ZIP
 - **Missing drivers.** Credit history, existing debt, loan purpose and the offer's terms aren't in the data.
 - **Narrow sample.** It covers one past campaign and 480 accepters, almost all with California ZIP codes. Results should be re-validated after each campaign.
 - **Value estimate is illustrative only.** It uses assumed costs ($20 per contact, $500 profit per loan).
+
+## How to run
+
+```bash
+git clone https://github.com/nadeer4/bank-loan-classification.git
+cd bank-loan-classification
+pip install -r requirements.txt
+jupyter notebook bank_loan_classification.ipynb
+```
+
+## Repository structure
+
+```
+├── bank_loan_classification.ipynb   # Full analysis: exploration → models → evaluation → recommendations
+├── data/UniversalBank.csv           # Dataset (5,000 customers)
+├── images/                          # Figures used in this README
+└── requirements.txt
+```
 
 ## Data
 
