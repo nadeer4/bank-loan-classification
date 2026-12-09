@@ -79,7 +79,7 @@ jupyter notebook bank_loan_classification.ipynb
 ```
 ├── bank_loan_classification.ipynb   # Full analysis: exploration → models → evaluation → recommendations
 ├── data/UniversalBank.csv           # Dataset (5,000 customers)
-├── images/                          # Figures used in this README
+├── images/                          
 └── requirements.txt
 ```
 
